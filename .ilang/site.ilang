@@ -1,0 +1,28 @@
+::ILANG
+[TYPE:config][PROJECT:motogear-deals][LANG:zh]
+::STATE{@SITE, brand:motogear-deals, niche:motorcycle gear and rider apparel, domain:localhost:8000}
+::MODULE{SITE|title:站点与更新}
+base_url=http://localhost:8000
+locale=en-US
+currency=USD
+cron=17 */6 * * *
+max_per_store=12
+max_age_hours=24
+::MODULE{PROVIDERS|title:厂商 官网 公开优惠入口 获批的联盟链接可留空}
+Cycle Gear | https://www.cyclegear.com | https://www.cyclegear.com/cycle-gear-coupons-and-promo-codes |
+RevZilla | https://www.revzilla.com | https://www.revzilla.com/sale |
+Biltwell | https://www.biltwellinc.com | https://www.biltwellinc.com/collections/auto-closeout-helmets |
+Alpinestars | https://www.alpinestars.com | https://www.alpinestars.com/collections/outlet-moto-footwear |
+Fasthouse | https://www.fasthouse.com | https://www.fasthouse.com/collections/mens-moto-gear-sale |
+::MODULE{FIELDS|title:实价字段}
+provider title price currency offer_url valid_from valid_until source_url fetched_at availability reference_price evidence_url
+::MODULE{RENDER|title:模板与排序}
+index=index.html
+provider=provider.html
+deal=deal.html
+compare=compare.html
+order=savings
+::RULE{抓不到 price⇒丢弃该条并保留厂商页}
+::RULE{valid_until 已过⇒下架}
+::RULE{禁止登录抓取和绕过 robots.txt 只取官方公开促销和公开商品供稿}
+::BOUNDARY{never:编优惠 编价格 编佣金|scope:permanent}

@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "Cycle Gear": {
+      "checked_at": "2026-12-31T01:55:04+00:00",
+      "status": "HTTP 403",
+      "count": 0,
+      "url": "https://www.cyclegear.com/cycle-gear-coupons-and-promo-codes"
+    },
+    "RevZilla": {
+      "checked_at": "2026-12-31T01:55:09+00:00",
+      "status": "HTTP 403",
+      "count": 0,
+      "url": "https://www.revzilla.com/sale"
+    },
+    "Biltwell": {
+      "checked_at": "2026-12-31T01:55:19+00:00",
+      "status": "HTTP 429",
+      "count": 0,
+      "url": "https://www.biltwellinc.com/collections/auto-closeout-helmets"
+    },
+    "Alpinestars": {
+      "checked_at": "2026-12-31T01:55:29+00:00",
+      "status": "HTTP 429",
+      "count": 0,
+      "url": "https://www.alpinestars.com/collections/outlet-moto-footwear"
+    },
+    "Fasthouse": {
+      "checked_at": "2026-12-31T01:55:37+00:00",
+      "status": "HTTP 429",
+      "count": 0,
+      "url": "https://www.fasthouse.com/collections/mens-moto-gear-sale"
+    }
+  },
+  "offers": []
+}
