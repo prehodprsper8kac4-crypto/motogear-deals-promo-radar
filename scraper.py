@@ -109,8 +109,8 @@ def plans(home, html):
                 yield plan(title,p,'Billed annually',f'{cpu} CPU cores · {ram} GB RAM',renewal=renew)
     elif host == 'www.greengeeks.com':
         for title,old,p,shown,n,renew,cpu,ram in re.findall(
-                r'(Self-managed VPS \d+GB) [^$]{1,140}Special Price Save \d+% Original price: \$([\d.]+) \$([\d.]+) /month Today you pay \$([\d.]+)/mo for (\d+) months\. Renews at \$([\d.]+)/mo for the same term\. Cancel anytime\. Core Resources .{0,5}(\d+) vCPU .{0,5}(\d+) GB RAM',s):
-            if shown==p:
+                r'(Self-managed VPS \d+GB) [^$]{1,140}Special Price Save \d+% Original price: \$([\d.]+) \$([\d.]+) /month Today you pay \$([\d.]+)/mo for (\d+) months\. Renews at \$([\d.]+)/mo for the same term\. Cancel anytime\. Core Resources \D{0,5}(\d+) vCPU \D{0,5}(\d+) GB RAM',s):
+            if shown==p and title.endswith(' '+ram+'GB'):
                 yield plan(title,p,f'{n}-month term',f'{cpu} vCPU · {ram} GB RAM',reference=old,renewal=renew)
     elif host == 'www.inmotionhosting.com':
         # The first switcher is the default self-managed package. Ignore add-ons.

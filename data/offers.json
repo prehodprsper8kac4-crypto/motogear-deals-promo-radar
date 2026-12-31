@@ -281,7 +281,7 @@
       "evidence_url": "https://www.greengeeks.com/vps-hosting",
       "term": "24-month term",
       "renewal": "42.99",
-      "feature": "4 vCPU · 6 GB RAM"
+      "feature": "4 vCPU · 16 GB RAM"
     },
     {
       "provider": "GreenGeeks",
@@ -296,7 +296,7 @@
       "evidence_url": "https://www.greengeeks.com/vps-hosting",
       "term": "24-month term",
       "renewal": "73.99",
-      "feature": "8 vCPU · 2 GB RAM"
+      "feature": "8 vCPU · 32 GB RAM"
     },
     {
       "provider": "InMotion Hosting",

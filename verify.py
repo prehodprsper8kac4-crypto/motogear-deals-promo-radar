@@ -43,6 +43,39 @@ assert all(list(cfg['groups'].values()).count(g)>=5 for g in cfg['categories'])
 assert all(e.find('{*}lastmod') is not None for e in ET.fromstring(read('/sitemap.xml')))
 
 
+for row in rows:
+    capacity = re.search(r' (\d+)GB
+    html = read(url[len(base):])
+    assert re.findall('<link rel="canonical" href="(.*?)"',html)==[url]
+    assert 'Affiliate disclosure:' in html and 'We receive no referral commission' not in html
+    if url == base+'/':
+        for group in cfg['categories']:
+            panel = html.split('<section id="'+group+'"')[1].split('</section>')[0]
+            assert 'class="feature"><a class="plan"' in panel
+            for name in stores:
+                slug = re.sub('[^a-z0-9]+','-',name.lower()).strip('-')
+                assert ('/stores/'+slug+'/' in panel)==(cfg['groups'][name]==group)
+            assert len(re.findall('href="/deals/',panel))==sum(r['category']==group for r in rows)
+    graph = json.loads(re.search('application/ld\\+json">(.*?)</script>',html).group(1))['@graph']
+    if url in deals:
+        offer = graph[0]['offers']
+        assert offer['@type']=='Offer' and float(offer['price'])>0 and offer['priceCurrency']==cfg['currency']
+        assert offer['url'].startswith('https://') and offer['price'] in html
+    if url in (base+'/',base+'/compare/'):
+        assert {i['url'] for i in graph[0]['itemListElement']}==deals
+        assert {base+p for p in re.findall('href="(/deals/[^"]+)"',html)}==deals
+if online:
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(check, urls))
+else:
+    for url in urls:
+        check(url)
+print('Verified',len(urls),'URLs and',len(deals),'deal pages')
+,row['title'])
+    if capacity:
+        assert row['feature'].endswith(' '+capacity[1]+' GB RAM')
+
+
 def check(url):
     html = read(url[len(base):])
     assert re.findall('<link rel="canonical" href="(.*?)"',html)==[url]
