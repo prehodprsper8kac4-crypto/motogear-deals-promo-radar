@@ -14,6 +14,7 @@ RevZilla | https://www.revzilla.com | https://www.revzilla.com/sale |
 Biltwell | https://www.biltwellinc.com | https://www.biltwellinc.com/collections/auto-closeout-helmets |
 Alpinestars | https://www.alpinestars.com | https://www.alpinestars.com/collections/outlet-moto-footwear |
 Fasthouse | https://www.fasthouse.com | https://www.fasthouse.com/collections/mens-moto-gear-sale |
+Fox Racing | https://www.foxracing.com | https://www.foxracing.com/legacy-drops/moto/ |
 ::MODULE{FIELDS|title:实价字段}
 provider title price currency offer_url valid_from valid_until source_url fetched_at availability reference_price evidence_url
 ::MODULE{RENDER|title:模板与排序}

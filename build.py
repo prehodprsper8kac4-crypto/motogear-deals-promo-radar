@@ -166,6 +166,8 @@ for name, (home, source, aff) in stores.items():
     count = f'{len(rows)} prices' if rows else 'Official offers'
     storelinks += f'<a href="{url}">{esc(name)} ↗<span>{count}</span></a>'
     note = f'{len(rows)} confirmed US listings.' if rows else 'No confirmed prices available for this store.'
+    if stamp:
+        note += ' Source checked '+stamp[:16].replace('T',' ')+' UTC.'
     shop = f'<a rel="sponsored nofollow" href="{esc(partner(name,source))}">Partner link ↗</a>' if aff else ''
     body = tmpl(cfg['provider'], name=esc(name),note=note,source=esc(source),partner=shop,cards=cards(rows))
     graph = [product(r) for r in rows]

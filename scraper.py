@@ -7,6 +7,7 @@ import re
 import time
 from datetime import datetime, timezone, date
 from decimal import Decimal, InvalidOperation
+from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
@@ -104,6 +105,19 @@ def money(value):
 
 def extract(name, home, source, fetch, currency):
     html = fetch(source)
+    if 'data-currency="USD"' in html and 'class="product-tile ' in html and currency == 'USD':
+        for tile in html.split('class="product-tile ')[1:]:
+            tile = tile.split('<!-- END_dwmarker')[0]
+            pdp = re.search(r'class="pdp-link">\s*<a[^>]+href="(/product/[^"]+)"[^>]*>([^<]+)</a>', tile)
+            old = re.findall(r'class="strike-through list">\s*<span class="value" content="([\d.]+)"', tile)
+            sale = re.findall(r'class="sales">\s*<span class="value" content="([\d.]+)"[^>]*></span>\s*\$([\d.]+)', tile)
+            if not pdp or len(old)!=1 or len(sale)!=1 or re.search(r'sold out|out of stock',tile,re.I):
+                continue
+            value, shown = sale[0]
+            if money(value) == money(shown) and Decimal(value)<Decimal(money(old[0])):
+                yield dict(title=unescape(pdp[2]), price=money(value), reference_price=money(old[0]),
+                           offer_url=home+unescape(pdp[1]), evidence_url=source)
+        return
     page = Markup()
     page.feed(html)
     if '/collections/' in source and re.search(r'Shopify.currency\s*=\s*\{[^}]*"active"\s*:\s*"USD"', html):
