@@ -203,12 +203,12 @@ for name, (home, source, aff) in stores.items():
         page(path(r),label(r)+' · '+price(r)+(f' · {savings(r)}% off' if savings(r) else ''),
              sentence+' '+summary([r])+'. '+info, body,[product(r)],r['fetched_at'],[(name,url),(r['title'],path(r))])
 
-names = ', '.join(stores)
+names = ', '.join(n for n in stores if any(r['provider']==n for r in live)) or ', '.join(stores)
 page('/', 'Motorcycle gear deals · '+summary(live), cfg['niche'].capitalize()+'. '+summary(live)+' from '+names+'.',
      tmpl(cfg['index'], stores=storelinks,cards=cards(live)),[listing(live)],ts,[])
 table = ''.join(f'<tr data-price="{r["price"]}"><td><a href="{path(r)}">{esc(label(r))}</a></td>'
                 f'<td>{price(r)}</td><td>{str(savings(r))+"%" if savings(r) else "—"}</td><td>{time(r)}</td></tr>' for r in live)
-page('/compare/', 'Compare riding gear · '+summary(live), 'Download US listings for '+names+'. '+summary(live)+'.',
+page('/compare/', 'Compare riding gear · '+summary(live), ('Download US listings for ' if live else 'Check official sources for ')+names+'. '+summary(live)+'.',
      tmpl(cfg['compare'],rows=table,empty='' if live else empty),[listing(live)],ts,[('Compare','/compare/')])
 with (dest/'offers.csv').open('w',newline='',encoding='utf-8-sig') as f:
     writer = csv.writer(f)
