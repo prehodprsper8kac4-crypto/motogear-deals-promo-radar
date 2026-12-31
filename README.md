@@ -2,7 +2,7 @@
 
 US motorcycle gear and rider apparel sale listings. Compare dated observations and export the price sheet. Independent, with direct store links until a program explicitly approves this type of site.
 
-**Website:** Pending Cloudflare Pages assignment.
+**Website:** [motogear-deals](https://motogear-deals.pages.dev/)
 
 ## Run
 
