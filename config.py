@@ -12,6 +12,7 @@ JOB = ROOT / '.github/workflows/update.yml'
 
 def settings(file=RULES):
     cfg, stores, section = {}, {}, ''
+    cfg.update(categories={}, groups={}, programs={})
     for raw in file.read_text(encoding='utf8').splitlines():
         s = raw.strip()
         if s.startswith('::STATE{@SITE,'):
@@ -20,11 +21,20 @@ def settings(file=RULES):
             section = s[9:].split('|')[0].split('}')[0]
         elif not s or s.startswith(('::', '[', '#')):
             continue
+        elif section == 'CATEGORIES':
+            key, label = s.split('=',1)
+            if not re.fullmatch('[a-z]+',key) or not label:
+                raise ValueError(s)
+            cfg['categories'][key] = label
         elif section == 'PROVIDERS':
-            name, home, url, affiliate = map(str.strip, s.split('|'))
+            name, home, url, affiliate, group, program = map(str.strip, s.split('|'))
             if (not name or name in stores or not re.fullmatch(r'https://[a-z0-9.-]+', home)
                     or not url.startswith(home + '/') or (affiliate and not affiliate.startswith('https://'))):
                 raise ValueError(s)
+            if group not in cfg['categories'] or not program.startswith('https://'):
+                raise ValueError(s)
+            cfg['groups'][name] = group
+            cfg['programs'][name] = program
             stores[name] = (home, url, affiliate)
         elif section == 'FIELDS':
             cfg['fields'] = s.split()

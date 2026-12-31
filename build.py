@@ -38,7 +38,9 @@ for row in snapshot['offers']:
     if not cutoff <= datetime.fromisoformat(row['fetched_at']) <= clock + timedelta(minutes=5):
         continue
     money(row['price'])
-    live.append(row)
+    row['category'] = cfg['groups'][row['provider']]
+    if not re.search(r'clearance|closeout|last size|sold out', row['title'], re.I):
+        live.append(row)
 
 
 def slug(s):
@@ -65,13 +67,18 @@ def label(r):
 
 
 def price(r):
-    return '$'+r['price']+' USD'
+    return '$'+r['price']+' USD/mo'
 
 
-def old(r):
-    if not savings(r):
-        return ''
-    return f'<del>&#36;{r["reference_price"]}</del> <mark>−{savings(r)}%</mark>'
+def context(r):
+    parts = [r['term']]
+    if r.get('upfront'):
+        parts.append('$'+r['upfront']+' upfront')
+    if r.get('renewal'):
+        parts.append('Then $'+r['renewal']+'/mo')
+    elif r.get('reference_price'):
+        parts.append('Monthly billing $'+r['reference_price']+'/mo')
+    return ' · '.join(parts)
 
 
 def time(r):
@@ -86,6 +93,8 @@ def product(r):
     o = dict(price=r['price'], priceCurrency=r['currency'], url=r['offer_url'],
              seller={'@type':'Organization','name':r['provider']})
     o['@type'] = 'Offer'
+    o['description'] = context(r)
+    o['priceSpecification'] = {'@type':'UnitPriceSpecification','price':r['price'],'priceCurrency':r['currency'],'unitCode':'MON'}
     if r.get('availability'):
         o['availability'] = 'https://schema.org/'+r['availability']
     if r.get('valid_until'):
@@ -93,7 +102,7 @@ def product(r):
     if r.get('valid_from'):
         o['validFrom'] = r['valid_from']
     result = {'@type':'Product','name':label(r),'url':base+path(r),'offers':o,
-              'description':f"{label(r)} was listed at {price(r)} on the official store page."}
+              'description':f"{label(r)} is listed at {price(r)}. {context(r)}."}
     if r.get('image'):
         result['image'] = r['image']
     return result
@@ -104,17 +113,14 @@ def listing(rows):
         {'@type':'ListItem','position':i, 'url':base+path(r)} for i,r in enumerate(rows,1)]}
 
 
-def photo(r):
-    if not r.get('image'):
-        return ''
-    return f'<img loading="lazy" referrerpolicy="no-referrer" src="{esc(r["image"])}" alt="{esc(label(r))}" class="product-photo">'
+def card(r):
+    return (f'<a class="plan" href="{path(r)}"><span class="name">{esc(label(r))}</span>'
+            f'<span class="amount">${r["price"]}<small>/mo</small></span>'
+            f'<span class="meta">{esc(r["feature"])}</span><span class="terms">{esc(context(r))}</span></a>')
 
 
 def cards(rows):
-    return '<div class="cards">'+''.join(
-        f'<a href="{path(r)}">{photo(r)}<small>{esc(r["provider"])}</small><b>{esc(r["title"])}</b>'
-        f'<strong>{price(r)} {old(r)}</strong><span class="stamp">{time(r)} ↗</span></a>'
-        for r in rows)+'</div>' if rows else empty
+    return '<div class="cards">'+''.join(map(card,rows))+'</div>' if rows else empty
 
 
 def page(route, title, desc, body, graph, stamp, trail):
@@ -143,8 +149,9 @@ def page(route, title, desc, body, graph, stamp, trail):
 
 
 def summary(rows):
-    best = max(map(savings, rows), default=0)
-    return f'Up to {best}% off' if best else ('US sale prices' if rows else 'Official sale links')
+    if not rows:
+        return 'Official pricing'
+    return 'From $'+min([r['price'] for r in rows],key=Decimal)+'/mo'
 
 
 def partner(name, link):
@@ -152,64 +159,78 @@ def partner(name, link):
     return affiliate.replace('{url}', quote(link,safe='')) if affiliate else link
 
 
-if cfg['order'] == 'savings':
-    live.sort(key=lambda r:(-savings(r),Decimal(r['price']),label(r)))
-else:
+if cfg['order']=='savings':
+    live.sort(key=lambda r:-savings(r))
+elif cfg['order']=='price':
     live.sort(key=lambda r:Decimal(r['price']))
 if dest.exists():
     shutil.rmtree(dest)
 dest.mkdir()
-for asset in ('style.css','share.png','lid.svg'):
+for asset in ('style.css','lid.svg'):
     shutil.copyfile(src/asset,dest/asset)
+from social import render
+render(dest/'share.png', len(live), len(stores))
 seen = set()
 xml = ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-empty = '<p class="empty">No confirmed prices available. Check the official store for current offers.</p>'
-disclosure = ('We may earn a commission on purchases through marked partner links.' if any(v[2] for v in stores.values())
-              else 'Independent price guide. Links go directly to stores. We receive no referral commission.')
-ts = max((c['checked_at'] for c in checks.values() if c['status']=='read'), default=None)
-storelinks = ''
+empty = '<p>No confirmed promotional rate. See the provider’s current pricing.</p>'
+disclosure = ('Affiliate disclosure: We may earn a commission if you buy through a marked affiliate link.'
+              if any(v[2] for v in stores.values()) else
+              'Affiliate disclosure: Current links go directly to providers. Any future affiliate links will be labeled and may earn us a commission.')
+categories = cfg['categories']
+ts = max((c['checked_at'] for c in checks.values()),default=None)
 for name, (home, source, aff) in stores.items():
     rows = [r for r in live if r['provider']==name]
+    group = cfg['groups'][name]
+    category = categories[group]
     url = storepath(name)
     status = checks.get(name,{})
-    stamp = status.get('checked_at') if status.get('status')=='read' and status.get('url')==source else None
-    count = f'{len(rows)} prices' if rows else 'Official offers'
-    storelinks += f'<a href="{url}">{esc(name)} ↗<span>{count}</span></a>'
-    note = f'{len(rows)} confirmed US listings.' if rows else 'No confirmed prices available for this store.'
-    if stamp:
-        note += ' Source checked '+stamp[:16].replace('T',' ')+' UTC.'
-    shop = f'<a rel="sponsored nofollow" href="{esc(partner(name,source))}">Partner link ↗</a>' if aff else ''
-    body = tmpl(cfg['provider'], name=esc(name),note=note,source=esc(source),partner=shop,cards=cards(rows))
+    stamp = status.get('checked_at') if status.get('url')==source else None
+    note = 'Last check: '+stamp[:16].replace('T',' ')+' UTC.' if stamp else 'Awaiting first check.'
+    if status.get('status')!='read':
+        note += ' Source unavailable at last check.'
+    target = partner(name,source)
+    link = (f'<p>We may earn a commission through this affiliate link.</p><a class="button" rel="sponsored nofollow" href="{esc(target)}">Visit {esc(name)} ↗</a>' if aff else '')
+    body = tmpl(cfg['provider'], name=esc(name),category=esc(category),note=note,source=esc(source),partner=link,cards=cards(rows))
     graph = [product(r) for r in rows]
-    service = {'@type':'Service','name':name+' US gear price comparison','url':base+url}
+    service = {'@type':'Service','name':name+' '+category,'url':base+url}
     if len(rows)>1:
-        prices = sorted([r['price'] for r in rows], key=Decimal)
-        service['offers'] = {'@type':'AggregateOffer','lowPrice':prices[0],'highPrice':prices[-1],
-                             'offerCount':len(rows),'priceCurrency':cfg['currency'],
-                             'offers':[p['offers'] for p in graph]}
-    page(url, name+' · '+summary(rows), name+' motorcycle deals. '+summary(rows)+'. '+note,
+        prices=sorted([r['price'] for r in rows],key=Decimal)
+        service['offers']={'@type':'AggregateOffer','lowPrice':prices[0],'highPrice':prices[-1],
+                           'offerCount':len(rows),'priceCurrency':cfg['currency'],'offers':[p['offers'] for p in graph]}
+    elif rows:
+        service['offers']=graph[0]['offers']
+    page(url, name+' · '+category+' · '+summary(rows), name+' '+category+'. '+summary(rows)+'. '+note,
          body, [service]+graph, stamp, [(name,url)])
     for r in rows:
-        direct = r['offer_url']
-        paid = aff and '{url}' in aff
-        target = partner(name,direct) if paid else direct
-        sentence = f"{label(r)} was listed at {price(r)} on the official store page."
-        info = 'Checked '+time(r)+('. Price valid through '+r['valid_until'] if r.get('valid_until') else '. No end date confirmed.')
-        body = tmpl(cfg['deal'],photo=photo(r),name=esc(name),model=esc(r['title']),price=price(r),old=old(r),
-                    sentence=esc(sentence),target=esc(target),rel='rel="sponsored nofollow"' if paid else '',
-                    source=esc(source),raw=esc(r['evidence_url']),time=esc(info))
-        if paid:
-            body = body.replace('View at ', 'Partner link · View at ')
-        page(path(r),label(r)+' · '+price(r)+(f' · {savings(r)}% off' if savings(r) else ''),
-             sentence+' '+summary([r])+'. '+info, body,[product(r)],r['fetched_at'],[(name,url),(r['title'],path(r))])
+        body = tmpl(cfg['deal'],category=esc(category),model=esc(label(r)),price=esc(r['price']),feature=esc(r['feature']),
+                    terms=esc(context(r)),source=esc(source),target=esc(partner(name,r['offer_url'])),
+                    cta=('Affiliate link · ' if aff else '')+'View at '+esc(name),rel='rel="sponsored nofollow"' if aff else '',
+                    disclosure='We may earn a commission through this affiliate link.' if aff else '',
+                    time=time(r),expiry='Valid through '+r['valid_until'] if r.get('valid_until') else 'No confirmed end date.')
+        page(path(r),label(r)+' · '+category+' · '+price(r),
+             product(r)['description']+' '+r['feature']+'.',body,[product(r)],r['fetched_at'],[(name,url),(r['title'],path(r))])
 
-names = ', '.join(n for n in stores if any(r['provider']==n for r in live)) or ', '.join(stores)
-page('/', 'Motorcycle gear deals · '+summary(live), cfg['niche'].capitalize()+'. '+summary(live)+' from '+names+'.',
-     tmpl(cfg['index'], stores=storelinks,cards=cards(live)),[listing(live)],ts,[])
-table = ''.join(f'<tr data-price="{r["price"]}"><td><a href="{path(r)}">{esc(label(r))}</a></td>'
-                f'<td>{price(r)}</td><td>{str(savings(r))+"%" if savings(r) else "—"}</td><td>{time(r)}</td></tr>' for r in live)
-page('/compare/', 'Compare riding gear · '+summary(live), ('Download US listings for ' if live else 'Check official sources for ')+names+'. '+summary(live)+'.',
-     tmpl(cfg['compare'],rows=table,empty='' if live else empty),[listing(live)],ts,[('Compare','/compare/')])
+panels, tables, names, ordered = [], [], [], []
+for group,category in categories.items():
+    rows=[r for r in live if r['category']==group]
+    ordered.extend(rows)
+    providers=[n for n in stores if cfg['groups'][n]==group]
+    chips=''.join(f'<a href="{storepath(n)}">{esc(n)} ↗</a>' for n in providers)
+    if rows:
+        names.append(rows[0]['provider'])
+    top=card(rows[0]) if rows else empty
+    rest=cards(rows[1:]) if len(rows)>1 else ''
+    panels.append(f'<section id="{group}" class="panel {group}"><header><i></i><h2>{esc(category)}</h2><b>{len(rows)} plans</b></header>'
+                  f'<div class="feature">{top}</div><div class="chips">{chips}</div>{rest}</section>')
+    trs=''.join(f'<tr data-price="{r["price"]}"><td><a href="{path(r)}">{esc(label(r))}</a></td>'
+                f'<td>${r["price"]}</td><td>{esc(context(r))}</td><td>{time(r)}</td></tr>' for r in rows)
+    tables.append(f'<h2>{esc(category)}</h2><div class="scroll"><table><thead><tr><th>Provider / Plan</th><th>USD/mo</th><th>Billing</th><th>Checked</th></tr></thead><tbody>{trs}</tbody></table></div>')
+title = ' & '.join(categories.values())+' · '+', '.join(names)
+desc = f'Compare {len(live)} US promotional rates for '+cfg['niche']+'. Check initial terms, annual billing and renewals.'
+page('/',title,desc,tmpl(cfg['index'],panels=''.join(panels),count=len(live),providers=len(stores),
+                          stamp=ts[:16].replace('T',' ')+' UTC' if ts else 'Awaiting update'),[listing(ordered)],ts,[])
+page('/compare/','Compare '+title,desc+' Download the price sheet.',tmpl(cfg['compare'],tables=''.join(tables)),
+     [listing(ordered)],ts,[('Compare','/compare/')])
 with (dest/'offers.csv').open('w',newline='',encoding='utf-8-sig') as f:
     writer = csv.writer(f)
     writer.writerow(cfg['fields'])

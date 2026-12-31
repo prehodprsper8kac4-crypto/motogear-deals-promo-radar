@@ -38,9 +38,23 @@ rows = list(csv.DictReader(io.StringIO(read('/offers.csv').lstrip('\ufeff'))))
 assert len(rows) == len(deals) == len({(r['provider'], r['title'].casefold(), r['currency']) for r in rows})
 
 
+assert {r['category'] for r in rows}==set(cfg['categories'])
+assert all(list(cfg['groups'].values()).count(g)>=5 for g in cfg['categories'])
+assert all(e.find('{*}lastmod') is not None for e in ET.fromstring(read('/sitemap.xml')))
+
+
 def check(url):
     html = read(url[len(base):])
     assert re.findall('<link rel="canonical" href="(.*?)"',html)==[url]
+    assert 'Affiliate disclosure:' in html and 'We receive no referral commission' not in html
+    if url == base+'/':
+        for group in cfg['categories']:
+            panel = html.split('<section id="'+group+'"')[1].split('</section>')[0]
+            assert 'class="feature"><a class="plan"' in panel
+            for name in stores:
+                slug = re.sub('[^a-z0-9]+','-',name.lower()).strip('-')
+                assert ('/stores/'+slug+'/' in panel)==(cfg['groups'][name]==group)
+            assert len(re.findall('href="/deals/',panel))==sum(r['category']==group for r in rows)
     graph = json.loads(re.search('application/ld\\+json">(.*?)</script>',html).group(1))['@graph']
     if url in deals:
         offer = graph[0]['offers']

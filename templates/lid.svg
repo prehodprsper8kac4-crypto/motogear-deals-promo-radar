@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
-<defs><pattern id="d" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><rect width="5" height="12" fill="#e94c2c"/></pattern></defs>
-<circle cx="266" cy="178" r="168" fill="url(#d)"/><path d="M3 177H180M40 202H190M83 224H200" stroke="#f8cf40" stroke-width="7"/>
-<g stroke="#151719" stroke-width="8" stroke-linejoin="round"><path fill="#fff6dc" d="M91 239Q49 95 191 50Q327 15 382 129L370 147L410 243L391 280L258 322L197 276Z"/>
-<path fill="#ff552e" d="M81 157L244 41L284 47L85 213L108 226L308 52L336 68L167 264L91 239Z"/>
-<path fill="#272b31" d="M226 150Q274 115 386 127L402 206L324 223L243 201Z"/>
-<path fill="#4a858d" d="M267 150L372 138L386 192L332 203Z"/>
-<path d="M334 144L367 197M316 148L348 198" stroke="#bfe5da"/>
-<circle cx="238" cy="171" r="29" fill="#faf1da"/><circle cx="238" cy="171" r="11"/>
-<path fill="#ff552e" d="M254 284L407 236L391 280L258 322L200 275Z"/>
-<path d="M335 251L389 234M341 265L395 248M174 95L206 71M125 235L151 242"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#15231f"/><g fill="none" stroke="#baff9d" stroke-width="2.6"><path d="M33 20A13 13 0 1 1 20 7M27 20a7 7 0 1 1-7-7M20 20 32 8"/></g><circle cx="20" cy="20" r="3" fill="#baff9d"/></svg>

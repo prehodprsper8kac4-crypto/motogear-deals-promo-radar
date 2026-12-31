@@ -1,4 +1,4 @@
-name: Refresh US gear
+name: Refresh US VPS and AI plans
 on:
   schedule:
     - cron: '17 */6 * * *'

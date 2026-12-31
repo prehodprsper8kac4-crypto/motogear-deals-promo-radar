@@ -1,6 +1,6 @@
 ::ILANG
 [TYPE:config][PROJECT:motogear-deals][LANG:zh]
-::STATE{@SITE, brand:motogear-deals, niche:motorcycle gear and rider apparel, domain:motogear-deals.pages.dev}
+::STATE{@SITE, brand:motogear-deals, niche:VPS hosting and AI software subscriptions, domain:motogear-deals.pages.dev}
 ::MODULE{SITE|title:站点与更新}
 base_url=https://motogear-deals.pages.dev
 locale=en-US
@@ -8,22 +8,29 @@ currency=USD
 cron=17 */6 * * *
 max_per_store=12
 max_age_hours=24
-::MODULE{PROVIDERS|title:厂商 官网 公开优惠入口 获批的联盟链接可留空}
-Cycle Gear | https://www.cyclegear.com | https://www.cyclegear.com/cycle-gear-coupons-and-promo-codes |
-RevZilla | https://www.revzilla.com | https://www.revzilla.com/sale |
-Biltwell | https://www.biltwellinc.com | https://www.biltwellinc.com/collections/auto-closeout-helmets |
-Alpinestars | https://www.alpinestars.com | https://www.alpinestars.com/collections/outlet-moto-footwear |
-Fasthouse | https://www.fasthouse.com | https://www.fasthouse.com/collections/mens-moto-gear-sale |
-Fox Racing | https://www.foxracing.com | https://www.foxracing.com/legacy-drops/moto/ |
+::MODULE{CATEGORIES|title:首页两个分类}
+vps=VPS hosting
+ai=AI software subscriptions
+::MODULE{PROVIDERS|title:厂商 官网 公开定价页 已获准推广链接或空 类目 联盟申请入口}
+Hostinger | https://www.hostinger.com | https://www.hostinger.com/vps-hosting |  | vps | https://www.hostinger.com/affiliates
+DreamHost | https://www.dreamhost.com | https://www.dreamhost.com/hosting/vps/ |  | vps | https://www.dreamhost.com/affiliates/
+ScalaHosting | https://www.scalahosting.com | https://www.scalahosting.com/managed-cloud-hosting.html |  | vps | https://www.scalahosting.com/affiliate.html
+GreenGeeks | https://www.greengeeks.com | https://www.greengeeks.com/vps-hosting |  | vps | https://www.greengeeks.com/affiliates
+InMotion Hosting | https://www.inmotionhosting.com | https://www.inmotionhosting.com/vps-hosting |  | vps | https://www.inmotionhosting.com/affiliates
+ElevenLabs | https://elevenlabs.io | https://elevenlabs.io/pricing |  | ai | https://elevenlabs.io/affiliates
+Descript | https://www.descript.com | https://www.descript.com/pricing |  | ai | https://www.descript.com/affiliate
+Synthesia | https://www.synthesia.io | https://www.synthesia.io/pricing |  | ai | https://www.synthesia.io/partners/affiliates
+HeyGen | https://www.heygen.com | https://www.heygen.com/pricing |  | ai | https://www.heygen.com/geniverse/affiliate-program
+Runway | https://runway.com | https://runway.com/pricing |  | ai | https://runway.com/rewards
 ::MODULE{FIELDS|title:实价字段}
-provider title price currency offer_url valid_from valid_until source_url fetched_at availability reference_price evidence_url image
+provider category title price currency offer_url valid_from valid_until source_url fetched_at availability reference_price evidence_url term renewal upfront feature
 ::MODULE{RENDER|title:模板与排序}
 index=index.html
 provider=provider.html
 deal=deal.html
 compare=compare.html
-order=savings
+order=provider
 ::RULE{抓不到 price⇒丢弃该条并保留厂商页}
 ::RULE{valid_until 已过⇒下架}
-::RULE{禁止登录抓取和绕过 robots.txt 只取官方公开促销和公开商品供稿}
+::RULE{禁止登录抓取和绕过 robots.txt 只取官方公开促销和定价页。区分年付折算月价、首期和续费。清仓断码一律排除}
 ::BOUNDARY{never:编优惠 编价格 编佣金|scope:permanent}

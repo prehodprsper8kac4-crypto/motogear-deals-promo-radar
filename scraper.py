@@ -8,14 +8,13 @@ import time
 from datetime import datetime, timezone, date
 from decimal import Decimal, InvalidOperation
 from html import unescape
-from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 from urllib.error import HTTPError
 from urllib.robotparser import RobotFileParser
 from config import ROOT, settings
 
-BOT = 'MotoGearDeals'
+BOT = 'PlanRadar'
 AGENT = BOT + '/1.0 (+https://github.com/prehodprsper8kac4-crypto/motogear-deals-promo-radar)'
 
 
@@ -63,37 +62,6 @@ def reader(home):
     return fetch
 
 
-class Markup(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.ld = False
-        self.products = []
-        self.links = set()
-
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        self.ld = tag == 'script' and a.get('type') == 'application/ld+json'
-        if tag == 'a' and a.get('href'):
-            self.links.add(a['href'].split('?')[0])
-
-    def handle_data(self, data):
-        if self.ld:
-            try:
-                self.walk(json.loads(data))
-            except ValueError:
-                pass
-
-    def walk(self, item):
-        if isinstance(item, list):
-            for value in item:
-                self.walk(value)
-        if isinstance(item, dict):
-            if item.get('@type') == 'Product':
-                self.products.append(item)
-            for key in ('@graph', 'itemListElement', 'item', 'mainEntity'):
-                self.walk(item.get(key))
-
-
 def money(value):
     if not re.fullmatch(r'\d{1,6}(\.\d{1,2})?', str(value)):
         raise ValueError('ambiguous price')
@@ -103,71 +71,77 @@ def money(value):
     return f'{result:.2f}'
 
 
+def visible(html):
+    html = re.sub(r'(?is)<(script|style|svg|noscript)\b.*?</\1>', ' ', html)
+    return ' '.join(unescape(re.sub('<[^>]+>', ' ', html)).split())
+
+
+def plans(home, html):
+    """Require the plan name, offer and billing context together. Never parse arbitrary dollar amounts."""
+    s = visible(html)
+    if re.search(r'(?:€|£|CA\$|AU\$|₹)\s*\d+\.\d+\s*/mo', s):
+        return
+    def plan(title, sale, term, feature, *, reference=None, renewal=None, upfront=None):
+        row = dict(title=title, price=money(sale), term=term, feature=feature)
+        for key, value in [('reference_price',reference), ('renewal',renewal), ('upfront',upfront)]:
+            if value:
+                row[key] = money(value.replace(',',''))
+        if Decimal(row['price']) >= Decimal(row.get('reference_price') or row['renewal']):
+            raise ValueError('no confirmed saving')
+        return row
+
+    host = urlsplit(home).hostname
+    if host == 'www.hostinger.com':
+        for title,old,p,total,n,renew,period,cpu,ram in re.findall(
+                r'\d+% off (KVM \d+) [^$]{1,175}\$ ([\d.]+) \$ ([\d.]+) /mo Choose plan Today you pay \$([\d.]+) for (\d+) months\. Renews at \$([\d.]+)/mo for (\d+) months\. Cancel anytime\. (\d+) vCPU cores? (\d+) GB RAM',s):
+            if Decimal(p)*int(n)==Decimal(total) and n==period:
+                yield plan(title,p,f'{n} months prepaid',f'{cpu} vCPU · {ram} GB RAM',reference=old,renewal=renew,upfront=total)
+    elif host == 'www.dreamhost.com':
+        for title,n,p,renew,k,cpu,ram in re.findall(
+                r'(Stack \d+) [^$]{1,115}On Sale First (\d+) months at \$([\d.]+) /mo SAVE \d+% .{0,65}?Auto-renews at \$([\d.]+) /mo after (\d+) months\. (\d+) vCPU .{0,50}?(\d+) GB RAM',s):
+            if n==k:
+                yield plan(title,p,f'First {n} months',f'{cpu} vCPU · {ram} GB RAM',renewal=renew)
+    elif host == 'www.scalahosting.com':
+        for title,p,renew,cpu,ram in re.findall(
+                r'\d+ % OFF (Build #\d+) Turbo-fast NVMe SSD 12 M 36 M 1 M \$ ([\d.]+) /mo Get Started \$ ([\d.]+) /mo when you renew Core Features (\d+) CPU Cores (\d+) GB RAM',s):
+            annual = '"annually":{"baseprice":"'+p+'","renewalprice":"'+renew+'"}'
+            if annual in html and '"billingCycle":12,"billingCycleName":"annually"' in html:
+                yield plan(title,p,'Billed annually',f'{cpu} CPU cores · {ram} GB RAM',renewal=renew)
+    elif host == 'www.greengeeks.com':
+        for title,old,p,shown,n,renew,cpu,ram in re.findall(
+                r'(Self-managed VPS \d+GB) [^$]{1,140}Special Price Save \d+% Original price: \$([\d.]+) \$([\d.]+) /month Today you pay \$([\d.]+)/mo for (\d+) months\. Renews at \$([\d.]+)/mo for the same term\. Cancel anytime\. Core Resources .{0,5}(\d+) vCPU .{0,5}(\d+) GB RAM',s):
+            if shown==p:
+                yield plan(title,p,f'{n}-month term',f'{cpu} vCPU · {ram} GB RAM',reference=old,renewal=renew)
+    elif host == 'www.inmotionhosting.com':
+        # The first switcher is the default self-managed package. Ignore add-ons.
+        for title,p,n,renew in re.findall(
+                r'(Self-Managed VPS \d+ vCPU) You Save \d+% \$([\d.]+) /mo For (\d+) month term Renews at \$([\d.]+) /mo Select',s):
+            yield plan(title,p,f'{n}-month term','Default configuration · Self-managed',renewal=renew)
+    elif host == 'elevenlabs.io':
+        for title,p,renew in re.findall(r'(Starter|Creator)(?: Popular)? Billed monthly \$([\d.]+) first month Then \$([\d.]+) per month',s):
+            yield plan(title,p,'First month','AI voice generation',renewal=renew)
+    elif host == 'www.descript.com' and 'Monthly Annual Saving' in s:
+        for title,p,old in re.findall(r'(Hobbyist|Creator|Business) \$ ([\d.]+) \$ ([\d.]+) per person / month',s):
+            yield plan(title,p,'Annual · per person','AI video & audio editing',reference=old)
+    elif host == 'www.synthesia.io':
+        for title,old,p,renew,credits in re.findall(r'(Starter) \$([\d.]+) \$([\d.]+) first month /month then \$([\d.]+) per month ([\d,]+) credits / month',s):
+            if old==renew:
+                yield plan(title,p,'First month',credits+' credits per month',renewal=renew)
+    elif host == 'www.heygen.com':
+        for title,old,p in re.findall(r'the (Creator) plan costs \$([\d.]+)/month \(or \$([\d.]+)/month if you pay annually\)',s):
+            yield plan(title,p,'Billed annually','AI avatar video',reference=old)
+    elif host == 'runway.com':
+        for title,saved,old,p,credits in re.findall(r'(Standard|Pro|Max)(?: Credits roll over 1 mo\.)? Billed annually\. Save \$([\d.]+)/year\. [^$]{1,90}\$([\d.]+) \$([\d.]+) /month ([\d,]+) credits /mo',s):
+            if (Decimal(old)-Decimal(p))*12==Decimal(saved):
+                yield plan(title,p,'Billed annually',credits+' credits per month',reference=old)
+
+
 def extract(name, home, source, fetch, currency):
-    html = fetch(source)
-    if 'data-currency="USD"' in html and 'class="product-tile ' in html and currency == 'USD':
-        for tile in html.split('class="product-tile ')[1:]:
-            tile = tile.split('<!-- END_dwmarker')[0]
-            pdp = re.search(r'class="pdp-link">\s*<a[^>]+href="(/product/[^"]+)"[^>]*>([^<]+)</a>', tile)
-            old = re.findall(r'class="strike-through list">\s*<span class="value" content="([\d.]+)"', tile)
-            sale = re.findall(r'class="sales">\s*<span class="value" content="([\d.]+)"[^>]*></span>\s*\$([\d.]+)', tile)
-            if not pdp or len(old)!=1 or len(sale)!=1 or re.search(r'sold out|out of stock',tile,re.I):
-                continue
-            value, shown = sale[0]
-            if money(value) == money(shown) and Decimal(value)<Decimal(money(old[0])):
-                image = re.search(r'<img[^>]+\bdata-src="(https://[^"]+)"',tile)
-                yield dict(image=unescape(image[1]) if image else None, title=unescape(pdp[2]), price=money(value), reference_price=money(old[0]),
-                           offer_url=home+unescape(pdp[1]), evidence_url=source)
-        return
-    page = Markup()
-    page.feed(html)
-    if '/collections/' in source and re.search(r'Shopify.currency\s*=\s*\{[^}]*"active"\s*:\s*"USD"', html):
-        feed = source.rstrip('/') + '/products.json'
-        products = json.loads(fetch(feed))['products']
-        for item in products:
-            path = '/products/' + item['handle']
-            if not any(link.endswith(path) for link in page.links):
-                continue
-            variants = [v for v in item['variants'] if v.get('available') is True]
-            try:
-                values = {(money(v['price']), money(v['compare_at_price'])) for v in variants}
-            except (ValueError, KeyError):
-                continue
-            if len(values) != 1 or currency != 'USD':
-                continue
-            value, reference = values.pop()
-            if Decimal(value) < Decimal(reference):
-                yield dict(image=(item.get('images') or [{}])[0].get('src'), title=item['title'], price=value, reference_price=reference,
-                           offer_url=home+path, evidence_url=feed, availability='InStock')
-        return
-    for item in page.products:
-        offers = item.get('offers', [])
-        if isinstance(offers, dict):
-            offers = [offers]
-        current = [o for o in offers if o.get('@type') == 'Offer'
-                   and o.get('priceCurrency') == currency and str(o.get('availability')).endswith('/InStock')]
-        if not current or len({str(o.get('price')) for o in current}) != 1:
-            continue
-        o = current[0]
-        path = item.get('url') or o.get('url')
-        if not path or not item.get('name'):
-            continue
-        try:
-            data = dict(title=item['name'], price=money(o.get('price')),
-                        offer_url=urljoin(source, path), availability='InStock', evidence_url=source)
-            for field, key in [('valid_until','priceValidUntil'),('valid_from','validFrom')]:
-                if o.get(key):
-                    data[field] = date.fromisoformat(o[key][:10]).isoformat()
-            image = item.get('image')
-            if isinstance(image,list):
-                image = next(iter(image), None)
-            if isinstance(image,dict):
-                image = image.get('url')
-            if isinstance(image,str):
-                data['image'] = urljoin(source,image)
-            yield data
-        except (ValueError, TypeError):
-            continue
+    if currency != 'USD':
+        raise ValueError('US sources only')
+    for row in plans(home, fetch(source)):
+        row.update(offer_url=source, evidence_url=source)
+        yield row
 
 
 def current(row):
@@ -184,11 +158,11 @@ def main():
             fetch = reader(home)
             for row in extract(name, home, source, fetch, cfg['currency']):
                 title = ' '.join(row['title'].split())
-                if not 4 <= len(title) <= 110 or not row['offer_url'].startswith(home+'/') or not current(row):
+                if not 2 <= len(title) <= 110 or not row['offer_url'].startswith(home+'/') or not current(row):
                     continue
-                image = row.get('image')
-                if not image or urlsplit(image).scheme != 'https' or not urlsplit(image).hostname:
-                    row.pop('image',None)
+                if re.search(r'clearance|closeout|last size|sold out', title, re.I):
+                    continue
+                row['category'] = cfg['groups'][name]
                 key = (name, title.casefold(), cfg['currency'])
                 row.update(title=title, provider=name, currency=cfg['currency'], source_url=source)
                 if key in offers and offers[key] != row:
@@ -206,6 +180,8 @@ def main():
             rows.append({k:row[k] for k in cfg['fields'] if k in row})
         checks[name] = dict(checked_at=stamp, status=status, count=len(good), url=source)
         print(name, status, len(good), flush=True)
+    if set(r['category'] for r in rows) != set(cfg['categories']):
+        raise RuntimeError('Missing category. Review sources before replacing the last successful snapshot.')
     data = ROOT / 'data'
     data.mkdir(exist_ok=True)
     path = data / 'offers.json'
