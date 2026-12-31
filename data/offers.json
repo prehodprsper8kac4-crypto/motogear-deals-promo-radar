@@ -1,34 +1,40 @@
 {
   "checks": {
     "Cycle Gear": {
-      "checked_at": "2026-12-31T01:58:30+00:00",
+      "checked_at": "2026-12-31T02:01:12+00:00",
       "status": "read",
       "count": 0,
       "url": "https://www.cyclegear.com/cycle-gear-coupons-and-promo-codes"
     },
     "RevZilla": {
-      "checked_at": "2026-12-31T01:58:35+00:00",
+      "checked_at": "2026-12-31T02:01:17+00:00",
       "status": "read",
       "count": 0,
       "url": "https://www.revzilla.com/sale"
     },
     "Biltwell": {
-      "checked_at": "2026-12-31T01:58:42+00:00",
+      "checked_at": "2026-12-31T02:01:24+00:00",
       "status": "read",
       "count": 12,
       "url": "https://www.biltwellinc.com/collections/auto-closeout-helmets"
     },
     "Alpinestars": {
-      "checked_at": "2026-12-31T01:58:49+00:00",
+      "checked_at": "2026-12-31T02:01:31+00:00",
       "status": "read",
       "count": 0,
       "url": "https://www.alpinestars.com/collections/outlet-moto-footwear"
     },
     "Fasthouse": {
-      "checked_at": "2026-12-31T01:58:56+00:00",
+      "checked_at": "2026-12-31T02:01:38+00:00",
       "status": "read",
       "count": 12,
       "url": "https://www.fasthouse.com/collections/mens-moto-gear-sale"
+    },
+    "Fox Racing": {
+      "checked_at": "2026-12-31T02:01:42+00:00",
+      "status": "read",
+      "count": 12,
+      "url": "https://www.foxracing.com/legacy-drops/moto/"
     }
   },
   "offers": [
@@ -39,7 +45,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/sale-lane-splitter-ece-r22-05-helmet-flat-black-factory",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "324.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -51,7 +57,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/sale-lane-splitter-ece-r22-05-helmet-flat-black",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "299.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -63,7 +69,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/closeout-gringo-ece-r22-05-helmet-gloss-black",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "224.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -75,7 +81,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/closeout-gringo-ece-r22-05-helmet-flat-black",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "224.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -87,7 +93,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/cheek-pad-set-bonanza",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "15.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -99,7 +105,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/bonanza-helmet-gloss-storm-grey-copy",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "129.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -111,7 +117,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/closeout-bonanza-helmet-scallop-gloss-vintage-white-gloss-black",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "149.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -123,7 +129,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/closeout-bonanza-helmet-metallic-cherry-red",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "129.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -135,7 +141,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/closeout-gringo-sv-helmet-gloss-storm-grey",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "299.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -147,7 +153,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/closeout-gringo-santa-cruz-collab",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "274.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -159,7 +165,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/closeout-bonanza-helmet-gloss-black",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "129.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -171,7 +177,7 @@
       "currency": "USD",
       "offer_url": "https://www.biltwellinc.com/products/closeout-bonanza-helmet-metallic-sierra-green",
       "source_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets",
-      "fetched_at": "2026-12-31T01:58:42+00:00",
+      "fetched_at": "2026-12-31T02:01:24+00:00",
       "availability": "InStock",
       "reference_price": "129.95",
       "evidence_url": "https://www.biltwellinc.com/collections/auto-closeout-helmets/products.json"
@@ -183,7 +189,7 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/grindhouse-grit-jersey",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "65.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
@@ -195,7 +201,7 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/off-road-outland-jersey-black",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "65.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
@@ -207,7 +213,7 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/elrod-jersey-black-high-viz",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "75.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
@@ -219,7 +225,7 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/grindhouse-brute-jersey-black-high-viz",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "65.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
@@ -231,7 +237,7 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/elrod-jersey-white-purple-1",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "75.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
@@ -243,7 +249,7 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/elrod-jersey-black-red",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "75.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
@@ -255,7 +261,7 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/elrod-jersey-red",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "70.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
@@ -267,7 +273,7 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/grindhouse-air-cooled-ramble-jersey-black-gray",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "65.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
@@ -279,7 +285,7 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/helix-podium-jersey-black-white",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "98.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
@@ -291,7 +297,7 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/elrod-hypersonic-jersey-red",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "75.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
@@ -303,7 +309,7 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/grindhouse-hudson-jersey-black-white",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "69.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
@@ -315,10 +321,142 @@
       "currency": "USD",
       "offer_url": "https://www.fasthouse.com/products/elrod-torque-jersey",
       "source_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale",
-      "fetched_at": "2026-12-31T01:58:56+00:00",
+      "fetched_at": "2026-12-31T02:01:38+00:00",
       "availability": "InStock",
       "reference_price": "75.00",
       "evidence_url": "https://www.fasthouse.com/collections/mens-moto-gear-sale/products.json"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "Youth V1 Noble Helmet",
+      "price": "125.99",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/youth-v1-noble-helmet/VG-38638-D39.html?dwvar_VG-38638-D39_color=D39&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "249.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "Youth R3 Chest Guard",
+      "price": "48.23",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/youth-r3-chest-guard/VG-24811-285.html?dwvar_VG-24811-285_color=285&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "94.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "Universal Canisters",
+      "price": "23.99",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/universal-canisters/VG-25370-012.html?dwvar_VG-25370-012_color=012&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "32.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "V1 Image Print Helmet",
+      "price": "141.11",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/v1-image-print-helmet/VG-38640-471.html?dwvar_VG-38640-471_color=471&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "279.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "Airspace & Main VLS Injected Lens",
+      "price": "34.99",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/airspace-main-vls-injected-lens/VG-25360-010.html?dwvar_VG-25360-010_color=010&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "49.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "180 Image Print Jersey",
+      "price": "25.19",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/180-image-print-jersey/VG-38695-471.html?dwvar_VG-38695-471_color=471&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "49.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "Youth Airspace & Main VLS Goggles Lexan Lens",
+      "price": "7.99",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/youth-airspace-main-vls-goggles-lexan-lens/VG-25372-097.html?dwvar_VG-25372-097_color=097&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "10.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "Youth Airspace & Main VLS Goggles Total Vision System",
+      "price": "38.99",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/youth-airspace-main-vls-goggles-total-vision-system/VG-25376-012.html?dwvar_VG-25376-012_color=012&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "54.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "Youth Titan Sport Kidney Belt",
+      "price": "20.15",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/youth-titan-sport-kidney-belt/VG-28382-001.html?dwvar_VG-28382-001_color=001&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "39.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "Airspace/Main Goggles Canisters No Posts",
+      "price": "23.99",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/airspacemain-goggles-canisters-no-posts/VG-28630-012.html?dwvar_VG-28630-012_color=012&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "32.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "Vue Inning Vivid Mirrored Lens Goggles",
+      "price": "80.63",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/vue-inning-vivid-mirrored-lens-goggles/VG-36417-001.html?dwvar_VG-36417-001_color=001&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "159.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
+    },
+    {
+      "provider": "Fox Racing",
+      "title": "Shuttle 180 Race Spec Roller Gear Bag",
+      "price": "118.79",
+      "currency": "USD",
+      "offer_url": "https://www.foxracing.com/product/shuttle-180-race-spec-roller-gear-bag/VG-32513-110.html?dwvar_VG-32513-110_color=110&cgid=sale-moto",
+      "source_url": "https://www.foxracing.com/legacy-drops/moto/",
+      "fetched_at": "2026-12-31T02:01:42+00:00",
+      "reference_price": "234.95",
+      "evidence_url": "https://www.foxracing.com/legacy-drops/moto/"
     }
   ]
 }
