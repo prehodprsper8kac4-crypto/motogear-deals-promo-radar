@@ -115,7 +115,8 @@ def extract(name, home, source, fetch, currency):
                 continue
             value, shown = sale[0]
             if money(value) == money(shown) and Decimal(value)<Decimal(money(old[0])):
-                yield dict(title=unescape(pdp[2]), price=money(value), reference_price=money(old[0]),
+                image = re.search(r'<img[^>]+\bdata-src="(https://[^"]+)"',tile)
+                yield dict(image=unescape(image[1]) if image else None, title=unescape(pdp[2]), price=money(value), reference_price=money(old[0]),
                            offer_url=home+unescape(pdp[1]), evidence_url=source)
         return
     page = Markup()
@@ -136,7 +137,7 @@ def extract(name, home, source, fetch, currency):
                 continue
             value, reference = values.pop()
             if Decimal(value) < Decimal(reference):
-                yield dict(title=item['title'], price=value, reference_price=reference,
+                yield dict(image=(item.get('images') or [{}])[0].get('src'), title=item['title'], price=value, reference_price=reference,
                            offer_url=home+path, evidence_url=feed, availability='InStock')
         return
     for item in page.products:
@@ -157,6 +158,13 @@ def extract(name, home, source, fetch, currency):
             for field, key in [('valid_until','priceValidUntil'),('valid_from','validFrom')]:
                 if o.get(key):
                     data[field] = date.fromisoformat(o[key][:10]).isoformat()
+            image = item.get('image')
+            if isinstance(image,list):
+                image = next(iter(image), None)
+            if isinstance(image,dict):
+                image = image.get('url')
+            if isinstance(image,str):
+                data['image'] = urljoin(source,image)
             yield data
         except (ValueError, TypeError):
             continue
@@ -178,6 +186,9 @@ def main():
                 title = ' '.join(row['title'].split())
                 if not 4 <= len(title) <= 110 or not row['offer_url'].startswith(home+'/') or not current(row):
                     continue
+                image = row.get('image')
+                if not image or urlsplit(image).scheme != 'https' or not urlsplit(image).hostname:
+                    row.pop('image',None)
                 key = (name, title.casefold(), cfg['currency'])
                 row.update(title=title, provider=name, currency=cfg['currency'], source_url=source)
                 if key in offers and offers[key] != row:

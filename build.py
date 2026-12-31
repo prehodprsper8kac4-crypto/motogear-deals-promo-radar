@@ -92,7 +92,11 @@ def product(r):
         o['priceValidUntil'] = r['valid_until']
     if r.get('valid_from'):
         o['validFrom'] = r['valid_from']
-    return {'@type':'Product','name':label(r),'url':base+path(r),'offers':o}
+    result = {'@type':'Product','name':label(r),'url':base+path(r),'offers':o,
+              'description':f"{label(r)} was listed at {price(r)} on the official store page."}
+    if r.get('image'):
+        result['image'] = r['image']
+    return result
 
 
 def listing(rows):
@@ -100,9 +104,15 @@ def listing(rows):
         {'@type':'ListItem','position':i, 'url':base+path(r)} for i,r in enumerate(rows,1)]}
 
 
+def photo(r):
+    if not r.get('image'):
+        return ''
+    return f'<img loading="lazy" referrerpolicy="no-referrer" src="{esc(r["image"])}" alt="{esc(label(r))}" class="product-photo">'
+
+
 def cards(rows):
     return '<div class="cards">'+''.join(
-        f'<a href="{path(r)}"><small>{esc(r["provider"])}</small><b>{esc(r["title"])}</b>'
+        f'<a href="{path(r)}">{photo(r)}<small>{esc(r["provider"])}</small><b>{esc(r["title"])}</b>'
         f'<strong>{price(r)} {old(r)}</strong><span class="stamp">{time(r)} ↗</span></a>'
         for r in rows)+'</div>' if rows else empty
 
@@ -185,7 +195,7 @@ for name, (home, source, aff) in stores.items():
         target = partner(name,direct) if paid else direct
         sentence = f"{label(r)} was listed at {price(r)} on the official store page."
         info = 'Checked '+time(r)+('. Price valid through '+r['valid_until'] if r.get('valid_until') else '. No end date confirmed.')
-        body = tmpl(cfg['deal'],name=esc(name),model=esc(r['title']),price=price(r),old=old(r),
+        body = tmpl(cfg['deal'],photo=photo(r),name=esc(name),model=esc(r['title']),price=price(r),old=old(r),
                     sentence=esc(sentence),target=esc(target),rel='rel="sponsored nofollow"' if paid else '',
                     source=esc(source),raw=esc(r['evidence_url']),time=esc(info))
         if paid:
